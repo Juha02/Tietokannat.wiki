@@ -8,7 +8,7 @@ Relaatiot piirretään taulujen välille käyttäen vakiintunutta kuvaustapaa. J
 
 1. Yksi (pystyviiva)
 2. Nolla (rengas)
-3: Monta (haarukka)
+3. Monta (haarukka)
 
 ## Yksi yhteen
 Yksi-yhteen relaatio on sallittu, mutta tekee tietokannasta monimutkaisemman kuin olisi tarpeen. Seuraavassa kuvassa yksi-yhteen relaatio.
