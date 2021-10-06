@@ -7,12 +7,12 @@ Murhamysteeri löytyy osoitteesta: [https://mystery.knightlab.com/](https://myst
 ## 1.Silminnäkijä
 viimeinen talo Northwestern Dr:lla on 4919 
 
-Kysely:
+## Kysely:
 
 ```sql
 SELECT MAX(address_number)
 FROM person
-WHERE address_street_name = 'Northwestern Dr'
+WHERE address_street_name = 'Northwestern Dr';
 ```
 Siellä asuu:
 
@@ -20,12 +20,12 @@ Siellä asuu:
 |---|---|---|---|---|---|
 | 14887 | Morty Schapiro | 118009 | 4919 | Northwestern Dr | 111564949 |
 
-Kysely:
+## Kysely:
 
 ```sql
 SELECT *
 FROM person
-WHERE address_street_name = 'Northwestern DR' AND address_number = 4919
+WHERE address_street_name = 'Northwestern DR' AND address_number = 4919;
 ```
 
 ## Mortyn kuulustelupöytäkirja:
@@ -33,11 +33,11 @@ WHERE address_street_name = 'Northwestern DR' AND address_number = 4919
 |---|---|
 > I heard a gunshot and then saw a man run out. He had a "Get Fit Now Gym" bag. The membership number on the bag started with "48Z". Only gold members have those bags. The man got into a car with a plate that included "H42W".
 
-Kysely:
+## Kysely:
 ```sql
 SELECT *
 FROM interview
-WHERE person_id = 14887
+WHERE person_id = 14887;
 ```
 
 # 2. Silminnäkijä
@@ -45,23 +45,23 @@ WHERE person_id = 14887
 |---|---|---|---|---|---|
 | 16371 | Annabel Miller | 490173 | 103 | Franklin Ave | 318771143 |
 
-Kysely:
+## Kysely:
 ```sql
 SELECT *
 FROM person
-WHERE address_street_name = 'Franklin Ave' AND name LIKE 'Annabel%'
+WHERE address_street_name = 'Franklin Ave' AND name LIKE 'Annabel%';
 ```
 
-Annabelin kuulustelupöytäkirja:
+## Annabelin kuulustelupöytäkirja:
 |person_id | transcript 16371 |
 |---|---|
 > I saw the murder happen, and I recognized the killer from my gym when I was working out last week on January the 9th.
 
-kysely:
+## Kysely:
 ```sql
 SELECT *
 FROM interview
-WHERE person_id = 16371
+WHERE person_id = 16371;
 ```
 
 # Gold membership selvitys:
