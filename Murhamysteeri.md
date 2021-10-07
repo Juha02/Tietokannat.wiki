@@ -113,7 +113,7 @@ SELECT person_id
 FROM facebook_event_checkin
 WHERE event_name = 'SQL Symphony Concert' AND date BETWEEN 20171201 AND 20171231
 GROUP BY person_id
-HAVING COUNT(person_id) = 3
+HAVING COUNT(person_id) = 3;
 ```
 Kun molemmista kyselyistä tehdään joukko-opillinen leikkaus (intersection) edellisten tulosjoukkojen välillä
 
