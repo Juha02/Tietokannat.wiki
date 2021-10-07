@@ -20,6 +20,13 @@ Tietokannan hallintajärjestelmälle annettiin oikeudet levyhuoltoon ja R-kieli 
 ## SQL Server Configuration Manager
 Oletuksena SQL Server Express käyttää asetuksia, jotka on tarkoitettu paikalliselle tietokannalle. Jotta kolmannen osapuolen sovellukset voivat käyttää palvelimen tietokantoja, on otettava käyttöön `TCP/IP` jaa asetettava palvelin kuuntelemaan porttia `1433`.
 
+![Pääikkuna](https://github.com/Juha02/Tietokannat/blob/main/docs/Pics/SQL%20server%20conf.png)
+
+1. SQL Server Service:n uudelleen käynnistys
+2. Palvelimen käyttämät protokollat
+3. Asiakasohjelmistojen 
+
+Dynaamisen portin asetus poistetaan tyhjentämällä Dynamic Ports -kenttä ja kirjoittamalla `1433` TCP Port -kenttään. Asetusmuutosten jälkeen SQL Server Service on käynnistettävä uudelleen.
 
 ## Palomuuri
 SQL Server instanssi tarvitsee liikenteen sallimisen sen käyttämään TCP- porttiin. Jokaisella instanssilla on oma portti. Ensimmäisen instanssin porttinumero on `1433` Windows Defender palomuuriin luotiin sääntö `SQL Server default instance`
@@ -29,3 +36,20 @@ Graafinen hallintatyökalu asennettiin seuraavaan hakemistoon : `C:\Program File
 
 ## Asetusmuutokset
 Sovelluskehitystä varten sallitaan tietokannan rakenteiden muuttaminen siten, että dataa sisältävä taulu voidaan tuhota. Asetus löytyy `Tools`-valikosta valinnasta `Options`.
+
+![SQL Server Studio Designer Options](https://github.com/Juha02/Tietokannat/blob/main/docs/Pics/Ssmsoptions.png)
+
+Poistetaan valinta kohdasta `Prevent saving changes that require table re-creation`
+
+# DBeaver
+Testidatan syöttämiseen käytetään DBeaver-sovellusta. Se on tarkoitettu monitoimittajaympäristöön ja käyttää `JDBC`-ajureita. Yhteyden muodostuksen yhteydessä se lataa ajurin, jos sitä ei ole aiemmion asennettu tietokoneeseen. Asetukset ilmenevät seuraavasta kuvasta:
+
+![DBeaver asetukset](https://github.com/Juha02/Tietokannat/blob/main/docs/Pics/DBeaver%20asetukset.png)
+
+1. Palvelimen IP-osoite tai nimi: paikallisessa koneessa joko `127.0.0.1` tai `localhost`
+2. Palvelimen TCP-portti `1433`
+3. Tietokannan nimi `vuokraus`
+4. Käyttäjän tunnistamistapa `Windows authentication`
+5. Näytetään kaikki nimiavaruudet (schema)
+
+Asetusten tekemisen jälkeen muistettava yhteyden toiminnan testaaminen `Test Connection` -painikkeella.
