@@ -86,3 +86,46 @@ WHERE plate_number LIKE '%H42W%' AND Gender = 'male' AND person.id IN (28819, 67
 
 # Tulos:
 ## 67318 Jeremy Bowers
+
+# Murhan tilaajan selvittäminen
+Haetaan Jeremy Bowersin kuulustelupöytäkirja:
+
+> I was hired by a woman with a lot of money. I don't know her name but I know she's around 5'5" (65") or 5'7" (67"). She has red hair and she drives a Tesla Model S. I know that she attended the SQL Symphony Concert 3 times in December 2017.
+
+```sql
+SELECT *
+FROM interview
+WHERE person_id = 67318;
+```
+Selvitetään ajokorttitiedoista kuvaukseen sopivat henkilöt.
+
+```sql
+SELECT *
+FROM drivers_license
+WHERE gender = 'female' and hair_color = 'red' AND car_make = 'Tesla'
+	AND car_model = 'Model S' AND height BETWEEN 65 AND 67;
+```
+
+Selvitetään konserttitiedot facebook-taulun avulla.
+
+```sql
+SELECT person_id 
+FROM facebook_event_checkin
+WHERE event_name = 'SQL Symphony Concert' AND date BETWEEN 20171201 AND 20171231
+GROUP BY person_id
+HAVING COUNT(person_id) = 3
+```
+Kun molemmista kyselyistä tehdään joukko-opillinen leikkaus (intersection) edellisten tulosjoukkojen välillä
+
+```sql
+SELECT person_id 
+FROM facebook_event_checkin
+WHERE event_name = 'SQL Symphony Concert' AND date BETWEEN 20171201 AND 20171231
+GROUP BY person_id
+HAVING COUNT(person_id) = 3
+INTERSECT              
+SELECT person.id
+FROM drivers_license INNER JOIN person ON drivers_license.id = person.license_id
+WHERE gender = 'female' and hair_color = 'red' AND car_make = 'Tesla'
+	AND car_model = 'Model S' AND height BETWEEN 65 AND 67;
+```
