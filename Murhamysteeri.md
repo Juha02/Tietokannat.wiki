@@ -118,7 +118,9 @@ HAVING COUNT(person_id) = 3;
 Kun molemmista kyselyistä tehdään joukko-opillinen leikkaus (intersection) edellisten tulosjoukkojen välillä
 
 ```sql
-SELECT person_id 
+SELECT name
+FROM person
+WHERE id IN (SELECT person_id 
 FROM facebook_event_checkin
 WHERE event_name = 'SQL Symphony Concert' AND date BETWEEN 20171201 AND 20171231
 GROUP BY person_id
@@ -127,5 +129,7 @@ INTERSECT
 SELECT person.id
 FROM drivers_license INNER JOIN person ON drivers_license.id = person.license_id
 WHERE gender = 'female' and hair_color = 'red' AND car_make = 'Tesla'
-	AND car_model = 'Model S' AND height BETWEEN 65 AND 67;
+	AND car_model = 'Model S' AND height BETWEEN 65 AND 67);
 ```
+
+Tulos on: **Miranda Priestly**
