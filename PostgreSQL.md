@@ -24,3 +24,5 @@ Web-palvelun hakemisto: `C:\Program Files (x86)\edb\pem\httpd`, Portti `8080`
 PgBouncerin hakemisto: `C:\Program Files (x86)\PgBouncer`, Kuuntelee porttia `6432`
 
 JDBC-ajurin hakemisto: `C:\Program Files (x86)\PostgreSQL\pgJDBC`
+
+## PGAdmin 4
