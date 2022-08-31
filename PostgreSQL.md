@@ -3,7 +3,7 @@ Suositeltu Windows-asennuspaketti löytyy osoitteesta [https://www.postgresql.or
 
 Asennushakemisto on `C:\Program Files\PostgreSQL\10` ja datahakemisto on `C:\Program Files\PostgreSQL\10\data`
 
-Versio 10.18 (viimeisin virallisesti Windows 10:lle tuettu) `Postgress`- käyttäjän salasana on `Q2werty` Palvelin kuuntelee TCP-porttia `5432` tietokantojen oletusaakkostus (locale) `Finnish, Finland`
+Versio 10.18 (viimeisin virallisesti Windows 10:lle tuettu) `Postgress`- käyttäjän salasana on `Q2werty` Palvelin kuuntelee TCP-porttia `5432`, versio 14 TCP-porttia `5433` tietokantojen oletusaakkostus (locale) `Finnish, Finland`
 
 | Asetus | Arvo |
 |---|---|
