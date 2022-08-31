@@ -18,6 +18,20 @@ Command Line Tools Installation Directory | `C:\Program Files\PostgreSQL\10`
 pgAdmin4 Installation Directory | `C:\Program Files\PostgreSQL\10\pgAdmin 4`
 Stack Builder Installation Directory | `C:\Program Files\PostgreSQL\10`
 
+```Installation Directory: C:\Program Files\PostgreSQL\14
+Server Installation Directory: C:\Program Files\PostgreSQL\14
+Data Directory: C:\Program Files\PostgreSQL\14\data
+Database Port: 5433
+Database Superuser: postgres
+Operating System Account: NT AUTHORITY\NetworkService
+Database Service: postgresql-x64-14
+Command Line Tools Installation Directory: C:\Program Files\PostgreSQL\14
+pgAdmin4 Installation Directory: C:\Program Files\PostgreSQL\14\pgAdmin 4
+Stack Builder Installation Directory: C:\Program Files\PostgreSQL\14
+Installation Log: C:\Users\Juha\AppData\Local\Temp\install-postgresql.log
+```
+
+
 ### Stackbuilder komponentit
 Valitut komponentit
 * Language Pack v. 2
